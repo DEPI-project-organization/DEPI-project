@@ -26,15 +26,11 @@ export default function Modal({ open, title, onClose, children, submitting = fal
   const onCloseRef = useRef(onClose);
   const submittingRef = useRef(submitting);
 
-  // A-19: keep the latest props in refs so the listeners below only depend on `open`
-  // (callers pass inline arrows for onClose, which would otherwise churn the effect
-  // and re-subscribe the keydown listener on every render).
   useEffect(() => {
     onCloseRef.current = onClose;
     submittingRef.current = submitting;
   });
 
-  // Escape (unchanged behavior) + A-18 Tab focus trap, registered once per open.
   useEffect(() => {
     if (!open) return undefined;
 
@@ -76,7 +72,6 @@ export default function Modal({ open, title, onClose, children, submitting = fal
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open]);
 
-  // A-18: move focus into the dialog on open and restore it on close.
   useEffect(() => {
     if (!open) return undefined;
 

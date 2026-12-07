@@ -1,9 +1,5 @@
 import { useEffect, useState } from 'react';
 
-/* ============================================================
-   زرار الوضع الليلي / النهاري
-   بيحفظ الاختيار في localStorage، فبيفضل ثابت بعد الريفريش.
-   ============================================================ */
 const MODE_KEY = 'ui-mode';
 
 export function readMode() {
@@ -11,7 +7,6 @@ export function readMode() {
     const saved = localStorage.getItem(MODE_KEY);
     if (saved === 'dark' || saved === 'light') return saved;
   } catch (e) {
-    /* ignore */
   }
   return 'light';
 }
@@ -79,7 +74,6 @@ export default function ThemeToggle({ compact = false }) {
     try {
       localStorage.setItem(MODE_KEY, mode);
     } catch (e) {
-      /* ignore */
     }
   }, [mode]);
 

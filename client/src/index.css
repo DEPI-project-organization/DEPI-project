@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* design tokens: data-mode switches light or dark, data-theme switches student or admin */
-
 :root {
   --color-bg: #f5f6f9;
   --color-surface: #ffffff;
@@ -80,7 +78,6 @@ html[data-mode='dark'] {
   color-scheme: dark;
 }
 
-/* student theme overrides the palette; admin keeps the root defaults */
 [data-theme='student'] {
   --color-primary: #0a9b6b;
   --color-primary-hover: #087a54;
@@ -96,7 +93,6 @@ html[data-mode='dark'][data-theme='student'] {
   --color-sidebar: #06140f;
   --color-sidebar-active: rgba(16, 185, 129, 0.22);
 
-  /* الخلفية والكاردز كانت مائلة للبنفسجي، بقت مائلة للأخضر */
   --color-bg: #070d0a;
   --color-surface: #0f1a15;
   --color-surface-2: #13221b;
@@ -106,7 +102,6 @@ html[data-mode='dark'][data-theme='student'] {
   --color-text-secondary: #9db0a6;
 }
 
-/* في الدارك مود الأخضر فاتح، فنص الأزرار بيبقى غامق بدل الأبيض */
 html[data-mode='dark'] [data-theme='student'] .btn-glow,
 html[data-mode='dark'][data-theme='student'] .btn-glow {
   color: #052e22;
@@ -353,7 +348,6 @@ html[data-mode='dark'][data-theme='student'] .btn-glow {
   }
 }
 
-/* dark mode safety net for hardcoded Tailwind colors that do not read the tokens */
 html[data-mode='dark'] .bg-white {
   background-color: var(--color-surface) !important;
 }
@@ -384,7 +378,6 @@ html[data-mode='dark'] .border-slate-200 {
 }
 
 
-/* page header is a card like the rest instead of a dark block */
 .hero-panel {
   position: relative;
   overflow: hidden;

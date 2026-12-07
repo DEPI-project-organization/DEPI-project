@@ -30,8 +30,6 @@ export async function authenticate(req, _res, next) {
     }
 
     if (user.password_changed_at && payload.iat) {
-      // iat is whole seconds; floor changedAt so a token issued after the
-      // change (same second, fractional timestamp) is not rejected.
       const changedAt = Math.floor(new Date(user.password_changed_at).getTime() / 1000);
       if (payload.iat < changedAt) {
         throw new ApiError(401, 'توكن المصادقة غير صالح أو منتهي الصلاحية');

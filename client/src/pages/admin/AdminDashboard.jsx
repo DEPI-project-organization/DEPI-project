@@ -1,6 +1,3 @@
-// ===== FILE: client/src/pages/admin/AdminDashboard.jsx =====
-// امسحي كل حاجة في الملف والصقي اللي تحت السطر ده كله
-
 import { CardSection } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
 import ListRow from '../../components/ui/ListRow';

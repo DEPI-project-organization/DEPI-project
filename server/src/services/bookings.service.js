@@ -96,9 +96,6 @@ const BOOKING_SELECT = `
 `;
 
 export async function expirePendingBookings(executor = { query }) {
-  // Bare/default pool executor: run in an owned transaction so the bulk UPDATE and
-  // its audit events commit or roll back together. An injected client or query
-  // wrapper (tests): run directly — the caller owns the transaction context.
   const ownsClient = !executor || executor.query === query;
   const client = ownsClient ? await pool.connect() : executor;
 

@@ -1,6 +1,3 @@
-// ===== FILE: client/src/pages/student/StudentReportDetail.jsx =====
-// امسحي كل حاجة في الملف والصقي اللي تحت السطر ده كله
-
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CardSection } from '../../components/ui/Card';

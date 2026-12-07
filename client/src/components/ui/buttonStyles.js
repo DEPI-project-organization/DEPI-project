@@ -1,6 +1,3 @@
-// ===== FILE: client/src/components/ui/buttonStyles.js =====
-// امسحي كل حاجة في الملف والصقي اللي تحت السطر ده كله
-
 const BUTTON_VARIANTS = {
   primary: 'btn-glow bg-primary text-white hover:bg-primary-hover',
   secondary: 'border border-line bg-surface text-content hover:border-primary hover:text-primary',

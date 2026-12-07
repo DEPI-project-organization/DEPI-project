@@ -1,6 +1,3 @@
-// ===== FILE: client/src/components/ui/Card.jsx =====
-// امسحي كل حاجة في الملف والصقي اللي تحت السطر ده كله
-
 export default function Card({ children, className = '' }) {
   return (
     <div

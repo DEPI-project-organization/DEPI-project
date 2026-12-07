@@ -21,7 +21,6 @@ export async function createHandler(req, res, next) {
         link: `/admin/reports/${report.id}`,
       });
     } catch {
-      // a failed notification must not fail the report itself
     }
 
     return res.status(201).json({ report });
@@ -103,7 +102,6 @@ export async function commentCreateHandler(req, res, next) {
         });
       }
     } catch {
-      // a failed notification must not fail the comment itself
     }
 
     return res.status(201).json({ comment });
@@ -124,7 +122,6 @@ export async function ratingHandler(req, res, next) {
         link: `/admin/reports/${reportId}`,
       });
     } catch {
-      // a failed notification must not fail the rating itself
     }
 
     return res.status(201).json({ rating });

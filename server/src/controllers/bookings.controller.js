@@ -55,7 +55,6 @@ export async function createHandler(req, res, next) {
         link: '/admin/bookings',
       });
     } catch {
-      // a failed notification must not fail the booking itself
     }
 
     return res.status(201).json({ booking });
@@ -116,7 +115,6 @@ export async function cancelHandler(req, res, next) {
           link: '/admin/bookings',
         });
       } catch {
-        // a failed notification must not fail the cancellation itself
       }
     }
 

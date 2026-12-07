@@ -1,6 +1,3 @@
-// ===== FILE: client/src/pages/student/StudentAnnouncementDetail.jsx =====
-// امسحي كل حاجة في الملف والصقي اللي تحت السطر ده كله
-
 import { Link, useParams } from 'react-router-dom';
 import { CardSection } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';

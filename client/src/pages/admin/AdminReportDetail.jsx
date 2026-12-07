@@ -66,7 +66,6 @@ function AdminReportDetailBody({ reportId }) {
       try {
         await refreshComments();
       } catch {
-        // ignore comment refresh failure after successful status update
       }
       retry();
       toast.success(`تم تحديث حالة البلاغ إلى «${REPORT_STATUSES[nextStatus].label}»`);
@@ -90,7 +89,6 @@ function AdminReportDetailBody({ reportId }) {
       try {
         await refreshComments();
       } catch {
-        // ignore
       }
       setRejectionOpen(false);
       toast.success('تم رفض البلاغ وتسجيل السبب');

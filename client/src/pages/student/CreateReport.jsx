@@ -1,6 +1,3 @@
-// ===== FILE: client/src/pages/student/CreateReport.jsx =====
-// استبدلي محتوى الملف ده بالكامل بالمحتوى اللي تحت السطر ده
-
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CardSection } from '../../components/ui/Card';

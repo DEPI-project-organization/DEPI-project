@@ -48,7 +48,6 @@ export async function createStudentHandler(req, res, next) {
         link: '/admin/announcements',
       });
     } catch {
-      // a failed notification must not fail the announcement itself
     }
 
     return res.status(201).json({ announcement });
@@ -67,7 +66,6 @@ export async function createOfficialHandler(req, res, next) {
         link: `/student/announcements/${announcement.id}`,
       });
     } catch {
-      // a failed notification must not fail the announcement itself
     }
 
     return res.status(201).json({ announcement });

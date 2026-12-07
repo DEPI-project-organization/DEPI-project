@@ -1,6 +1,3 @@
-// ===== FILE: server/src/middleware/upload.js =====
-// استبدلي محتوى الملف ده بالكامل بالمحتوى اللي تحت السطر ده
-
 import { randomBytes } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
