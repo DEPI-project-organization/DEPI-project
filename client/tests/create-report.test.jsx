@@ -98,16 +98,44 @@ describe('CreateReport F1-F8', () => {
     expect(createReport).not.toHaveBeenCalled();
   });
 
-  it('F2: إرسال النموذج فارغاً يعرض أخطاء التحقق الثلاثة ولا يستدبي createReport', () => {
+  it('F2: إرسال النموذج فارغاً يعرض خطأين ولا يستدبي createReport، ثم الإرسال بدون صورة ينجح', async () => {
+    vi.useFakeTimers();
+    createReport.mockResolvedValue({ id: 98, status: 'new' });
     renderPage();
 
     fireEvent.click(screen.getByRole('button', { name: SUBMIT_LABEL }));
 
     expect(screen.getByText('الرجاء إدخال مكان العطل')).toBeTruthy();
     expect(screen.getByText('الرجاء إدخال وصف المشكلة')).toBeTruthy();
-    expect(screen.getByText('الرجاء إرفاق صورة العطل')).toBeTruthy();
     expect(screen.queryByText(SUCCESS_MSG)).toBeNull();
     expect(createReport).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByPlaceholderText(LOCATION_PLACEHOLDER), {
+      target: { value: LOCATION_PLACEHOLDER },
+    });
+    fireEvent.change(screen.getByPlaceholderText('اشرح المشكلة بالتفصيل'), {
+      target: { value: 'وصف كافٍ للاختبار' },
+    });
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: SUBMIT_LABEL }));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(screen.getByText(SUCCESS_MSG)).toBeTruthy();
+    expect(createReport).toHaveBeenCalledTimes(1);
+
+    const formData = createReport.mock.calls[0][0];
+    expect(formData.get('image')).toBeNull();
+    expect(formData.get('location')).toBe(LOCATION_PLACEHOLDER);
+    expect(formData.get('description')).toBe('وصف كافٍ للاختبار');
+
+    expect(screen.queryByText('REPORTS_LIST')).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(1200);
+    });
+    expect(screen.getByText('REPORTS_LIST')).toBeTruthy();
   });
 
   it('F3: تغيير نوع العطل يحافظ على القيم والصورة المحددة', () => {
