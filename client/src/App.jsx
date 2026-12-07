@@ -57,6 +57,7 @@ export default function App() {
             <Route path="/" element={<RootRedirect />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/landing" element={<LandingPage />} />
 
             <Route
               path="/student"
