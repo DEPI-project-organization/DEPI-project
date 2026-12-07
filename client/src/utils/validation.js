@@ -1,6 +1,3 @@
-// ===== FILE: client/src/utils/validation.js =====
-// استبدلي محتوى الملف ده بالكامل بالمحتوى اللي تحت السطر ده
-
 export const MIN_PASSWORD_LENGTH = 6;
 
 export function isValidEmail(email) {
