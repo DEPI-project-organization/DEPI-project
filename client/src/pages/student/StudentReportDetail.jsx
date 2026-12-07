@@ -13,6 +13,7 @@ import useApiResource from '../../hooks/useApiResource';
 import {
   fetchReport,
   fetchReportComments,
+  addReportComment,
   submitReportRating,
   reportImageUrl,
 } from '../../services/reports';
@@ -32,6 +33,10 @@ function StudentReportDetailBody({ reportId }) {
   const [ratingComment, setRatingComment] = useState('');
   const [ratingError, setRatingError] = useState('');
   const [ratingSubmitting, setRatingSubmitting] = useState(false);
+
+  const [comment, setComment] = useState('');
+  const [commentError, setCommentError] = useState('');
+  const [commentSubmitting, setCommentSubmitting] = useState(false);
 
   const { loading, error, data: report, retry, setData } = useApiResource(({ signal }) =>
     fetchReport(reportId, { signal })
@@ -65,6 +70,33 @@ function StudentReportDetailBody({ reportId }) {
       setRatingError(getApiErrorMessage(caughtError));
     } finally {
       setRatingSubmitting(false);
+    }
+  }
+
+  async function handleCommentSubmit() {
+    if (commentSubmitting) return;
+
+    if (!comment.trim()) {
+      setCommentError('الرجاء إدخال التعليق');
+      return;
+    }
+
+    setCommentSubmitting(true);
+
+    try {
+      const created = await addReportComment(reportId, comment.trim());
+      commentsResource.setData((current) => {
+        const list = current || [];
+        if (list.some((item) => item.id === created.id)) return list;
+        return [created, ...list];
+      });
+      setComment('');
+      setCommentError('');
+      toast.success('تم إرسال تعليقك بنجاح');
+    } catch (caughtError) {
+      setCommentError(getApiErrorMessage(caughtError));
+    } finally {
+      setCommentSubmitting(false);
     }
   }
 
@@ -191,6 +223,24 @@ function StudentReportDetailBody({ reportId }) {
             لا توجد ردود من الإدارة على هذا البلاغ حتى الآن.
           </p>
         )}
+
+        <TextArea
+          aria-label="تعليقك على البلاغ"
+          placeholder="اكتب تعليقك على البلاغ"
+          rows={4}
+          value={comment}
+          onChange={(event) => {
+            setComment(event.target.value);
+            setCommentError('');
+          }}
+          error={commentError}
+        />
+
+        <div className="mt-4 flex">
+          <Button variant="primary" onClick={handleCommentSubmit} disabled={commentSubmitting}>
+            {commentSubmitting ? 'جارٍ الإرسال...' : 'إرسال التعليق'}
+          </Button>
+        </div>
       </CardSection>
 
       {report.rating && (
