@@ -1,5 +1,3 @@
-// ===== FILE: client/src/pages/student/StudentDashboard.jsx =====
-// امسحي كل حاجة في الملف والصقي اللي تحت السطر ده كله
 
 import { Link } from 'react-router-dom';
 import Card, { CardSection } from '../../components/ui/Card';
@@ -186,7 +184,7 @@ export default function StudentDashboard() {
             !announcementsResource.error &&
             recentAnnouncements.length > 0 &&
             recentAnnouncements.map((announcement) => (
-              <ListRow key={announcement.id}>
+              <ListRow key={announcement.id} to={`/student/announcements/${announcement.id}`}>
                 <span className="text-base text-content">{announcement.title}</span>
                 <Badge tone={ANNOUNCEMENT_TYPES[announcement.kind].tone}>
                   {ANNOUNCEMENT_TYPES[announcement.kind].label}
