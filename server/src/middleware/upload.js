@@ -7,7 +7,9 @@ import ApiError from '../utils/ApiError.js';
 
 const moduleDir = path.dirname(fileURLToPath(import.meta.url));
 
-export const UPLOADS_DIR = path.join(moduleDir, '..', 'uploads');
+export const UPLOADS_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'uploads')
+  : path.join(moduleDir, '..', 'uploads');
 export const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png']);
